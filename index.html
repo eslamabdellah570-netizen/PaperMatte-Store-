@@ -702,13 +702,12 @@ const SUPABASE_KEY = "sb_publishable_GUeyao4IsHv8G25Pfnx8nQ_bTDfah9N";
 const escHtml = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const formatPrice = value => Number(value || 0).toLocaleString("en-US") + ' <small>جنيه</small>';
 const categoryLabel = category => ({tablets:"Tablet · أجهزة لوحية",laptops:"Laptop · لابتوب",watches:"Smart Watch · ساعة ذكية",accessories:"Accessory · إكسسوار"})[category] || "PaperMatte Store";
+const isLaptopProduct = p => p.category === "laptops" || /laptop|notebook|لابتوب|لاب\s*توب|asus\s*tuf|gaming\s*laptop/iu.test([p.name,p.description,p.brand,p.model].filter(Boolean).join(" "));
 const whatsappLink = (name, price) => "https://wa.me/201024915343?text=" + encodeURIComponent("السلام عليكم، مهتم بـ " + name + " بسعر " + Number(price || 0).toLocaleString("en-US") + " جنيه. ممكن تفاصيل التوافر والطلب؟");
 const cheaperPriceLink = name => "https://wa.me/201024915343?text=" + encodeURIComponent("السلام عليكم، لقيت المنتج " + name + " بسعر أرخص وعايز أبلغكم.");
 function productCard(p) {
  const productUrl = "product.html?id=" + encodeURIComponent(p.id);
- const productText=[p.name,p.description,p.brand,p.model].filter(Boolean).join(" ");
- const isLaptop=p.category==="laptops" || /laptop|notebook|لابتوب|لاب\s*توب|asus\s*tuf|gaming\s*laptop/iu.test(productText);
- const category = isLaptop ? "laptops" : (["tablets","watches","accessories"].includes(p.category) ? p.category : "tablets");
+ const category = isLaptopProduct(p) ? "laptops" : (["tablets","watches","accessories"].includes(p.category) ? p.category : "tablets");
  const name = escHtml(p.name), description = escHtml(p.description || "تواصل معنا لمعرفة تفاصيل المنتج.");
  const href = whatsappLink(p.name, p.price);
  const image = p.image_url ? '<img src="' + escHtml(p.image_url) + '" alt="' + name + '" loading="lazy">' : '<div class="product-placeholder">PaperMatte Store</div>';
@@ -763,8 +762,9 @@ async function loadDashboardProducts() {
   const requestedProduct=new URLSearchParams(location.search).get("product");
   if(requestedProduct){const chosen=data.find(p=>String(p.id)===requestedProduct);if(chosen){showProductDetail(chosen);return;}}
   // Keep tablets first, then sort each category from lowest to highest price.
+  const storeCategory = p => isLaptopProduct(p) ? "laptops" : (p.category || "tablets");
   const categoryOrder={tablets:0,laptops:1,watches:2,accessories:3};
-  const byStoreOrder=(a,b)=>(categoryOrder[a.category]??3)-(categoryOrder[b.category]??3)
+  const byStoreOrder=(a,b)=>(categoryOrder[storeCategory(a)]??4)-(categoryOrder[storeCategory(b)]??4)
     || Number(a.price||0)-Number(b.price||0)
     || String(a.name||"").localeCompare(String(b.name||""));
   const products=[...data].sort(byStoreOrder);
