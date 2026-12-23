@@ -50,8 +50,12 @@
     box.querySelector(".pm-review-list").innerHTML=rows.length?rows.map(card).join(""):'<div class="pm-empty">لا توجد تقييمات منشورة لهذا المنتج حتى الآن.</div>';
   }
   function attachProduct(){
-    const root=byId("pmProductDetail");if(!root||root.style.display==="none"||!root.querySelector(".detail-wrap"))return;
-    const id=new URLSearchParams(location.search).get("product");if(!id)return;
+    const modal=byId("pmProductDetail"),content=byId("content");
+    let root=null;
+    if(modal&&modal.style.display!=="none"&&modal.querySelector(".detail-wrap"))root=modal;
+    else if(content&&content.querySelector("article.product"))root=content;
+    if(!root)return;
+    const params=new URLSearchParams(location.search),id=params.get("product")||params.get("id");if(!id)return;
     let box=byId("pmReviews");if(box&&box.dataset.productId===id)return;if(box)box.remove();style();
     box=document.createElement("section");box.id="pmReviews";box.dataset.productId=id;
     box.innerHTML='<h2>آراء العملاء</h2><p class="pm-muted">تجارب حقيقية وآراء عملائنا في PaperMatte Store.</p><div class="pm-review-summary"><span class="pm-muted">جاري تحميل التقييمات...</span></div><div class="pm-review-list"><div class="pm-empty">جاري التحميل...</div></div><form class="pm-review-form" id="pmCustomerReviewForm"><h3>شاركنا رأيك في المنتج</h3><div><label for="pmCustomerName">اسمك</label><input id="pmCustomerName" maxlength="80" required placeholder="اكتب اسمك"></div><div><label for="pmCustomerRating">تقييمك</label><select id="pmCustomerRating"><option value="5">★★★★★ - ممتاز</option><option value="4">★★★★☆ - جيد جداً</option><option value="3">★★★☆☆ - جيد</option><option value="2">★★☆☆☆ - مقبول</option><option value="1">★☆☆☆☆ - ضعيف</option></select></div><div class="wide"><label for="pmCustomerText">اكتب تجربتك</label><textarea id="pmCustomerText" required minlength="5" maxlength="1200" placeholder="احكيلنا عن تجربتك مع المنتج والشراء..."></textarea></div><div class="wide"><label for="pmCustomerImage">صورة اختيارية (حد أقصى 5MB)</label><input id="pmCustomerImage" type="file" accept="image/jpeg,image/png,image/webp"></div><button class="wide" type="submit">إرسال التقييم</button><div class="pm-review-message" id="pmCustomerMessage" aria-live="polite"></div><p class="pm-muted wide">سيظهر تقييمك بعد مراجعته واعتماده من إدارة المتجر.</p></form>';
@@ -106,6 +110,7 @@
   }
   function start(){
     style();const root=byId("pmProductDetail");if(root)new MutationObserver(attachProduct).observe(root,{attributes:true,childList:true,subtree:true});
+    const content=byId("content");if(content)new MutationObserver(attachProduct).observe(content,{childList:true,subtree:true});
     const dash=byId("dashboard");if(dash)new MutationObserver(mountAdmin).observe(dash,{attributes:true,childList:true,subtree:true});
     attachProduct();mountAdmin();
   }
