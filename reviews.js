@@ -24,7 +24,7 @@
       ".pm-review-form button,#pmAdminReviews button{border:0;border-radius:10px;padding:10px 14px;background:linear-gradient(110deg,#9d4dff,#347cff);color:#fff;font:inherit;font-weight:800;cursor:pointer}",
       ".pm-review-message{grid-column:1/-1;color:#a8e7c4;font-size:12px;min-height:20px}.pm-empty{padding:18px;border:1px dashed #514365;border-radius:14px;color:#aaa4bd;text-align:center;grid-column:1/-1}",
       "#pmAdminReviews{margin-top:18px}#pmAdminReviews .pm-admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}#pmAdminReviews form{display:grid;gap:8px}",
-      ".pm-admin-review{margin:10px 0;background:#111421}.pm-admin-review .actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.pm-admin-review button{padding:7px 10px;font-size:12px}.pm-admin-review button.secondary{background:#252a3e}.pm-admin-review button.danger{background:#592333}",
+      ".pm-admin-review{margin:10px 0;background:#111421}.pm-admin-review .actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.pm-admin-review button{padding:7px 10px;font-size:12px}.pm-admin-review button.secondary{background:#252a3e}.pm-admin-review button.danger{background:#592333}#pmAdminReviews input[type=checkbox]{width:auto;padding:0;vertical-align:middle;margin-left:6px}",
       "@media(max-width:650px){#pmReviews{padding:17px;margin:15px 3%}.pm-review-list,#pmAdminReviews .pm-admin-grid{grid-template-columns:1fr}.pm-review-form{grid-template-columns:1fr}.pm-review-form .wide{grid-column:auto}}"
     ].join("\n");
     const el=document.createElement("style");el.id="pmReviewsCss";el.textContent=css;document.head.appendChild(el);
