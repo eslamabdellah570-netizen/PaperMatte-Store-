@@ -2,7 +2,8 @@
 <style>
 :root{--bg:#090a10;--line:#2b3046;--text:#f7f7fb;--muted:#a8adc2;--purple:#a33cff;--blue:#287bff;--green:#25c979}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 90% -10%,#32124b 0,transparent 35%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.6}.wrap{width:min(1120px,94%);margin:auto}header{border-bottom:1px solid #ffffff18;background:#090a10dd;position:sticky;top:0;z-index:3;backdrop-filter:blur(14px)}.top{height:72px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:18px;font-weight:800}.mark{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#742aff,#208dff);margin-left:9px}main{padding:28px 0 55px}.intro{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:22px}.intro h1{font-size:clamp(25px,4vw,36px);margin:0}.muted,small{color:var(--muted)}.pill{border:1px solid #5d43a7;background:#281b43;color:#e4d4ff;border-radius:30px;padding:6px 11px;font-size:12px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:20px}.stat,.panel,.product{background:linear-gradient(145deg,#171a29,#10121d);border:1px solid var(--line);border-radius:17px}.stat{padding:16px}.stat b{display:block;font-size:24px;margin-top:5px}.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:start}.panel{padding:19px}.panel h2{font-size:19px;margin:0 0 15px}.products{display:grid;gap:11px}.product{padding:12px;display:grid;grid-template-columns:76px 1fr auto;gap:12px;align-items:center}.thumb{width:76px;height:76px;object-fit:cover;border-radius:11px;background:#20233b}.product h3{font-size:15px;margin:0 0 3px}.price{color:#d7baff;font-weight:800}.status{font-size:12px;color:var(--green)}.off{color:#ff9aa8}button{border:0;border-radius:10px;padding:10px 14px;background:linear-gradient(110deg,var(--purple),var(--blue));color:white;font-weight:700;cursor:pointer;font-family:inherit}.secondary{background:#22263a;border:1px solid #3a405d}.danger{background:#4a1e2a;border:1px solid #783344}.actions,.form-actions{display:flex;gap:7px;flex-wrap:wrap}label{display:block;font-size:13px;color:#c5c9d8;margin:12px 0 6px}input,textarea,select{width:100%;background:#0b0d16;border:1px solid #353b55;color:white;border-radius:10px;padding:12px;font:inherit}textarea{min-height:80px;resize:vertical}.check{display:flex;align-items:center;gap:8px}.check input{width:auto}.hint{font-size:12px;color:var(--muted);line-height:1.7}.toast{position:fixed;bottom:18px;left:18px;background:#172b25;border:1px solid #276d4b;padding:12px 16px;border-radius:12px;display:none;z-index:5}.hidden{display:none!important}.auth{max-width:460px;margin:45px auto}.auth .panel{padding:24px}.error{color:#ff9aa8;font-size:13px;min-height:22px}.top-actions{display:flex;gap:8px;align-items:center}@media(max-width:760px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.intro{align-items:start;flex-direction:column}.product{grid-template-columns:62px 1fr}.thumb{width:62px;height:62px}.product .actions{grid-column:1/-1}.top{height:auto;min-height:68px;flex-wrap:wrap;padding:10px 0}}
 </style></head><body><header><div class="wrap top"><div class="brand"><span class="mark">PM</span>PaperMatte Store <small>/ لوحة التحكم</small></div><div class="top-actions"><span class="pill" id="connectionState">غير متصل</span><button class="secondary hidden" id="logoutBtn">تسجيل الخروج</button></div></div></header>
-<main class="wrap"><section class="auth" id="authPanel"><div class="panel"><h1>تسجيل دخول الإدارة</h1><p class="muted">سجّل الدخول بحساب المدير لإدارة منتجات المتجر.</p><form id="loginForm"><label>البريد الإلكتروني</label><input id="email" type="email" required autocomplete="username" placeholder="البريد الإلكتروني"><label>كلمة المرور</label><input id="password" type="password" required autocomplete="current-password" placeholder="كلمة المرور"><div class="form-actions" style="margin-top:16px"><button id="loginBtn" type="submit">تسجيل الدخول</button></div><p class="error" id="loginError"></p></form></div></section>
+<main class="wrap"><section class="auth" id="authPanel"><div class="panel"><h1>تسجيل دخول الإدارة</h1><p class="muted">سجّل الدخول بحساب المدير لإدارة منتجات المتجر.</p><form id="loginForm"><label>البريد الإلكتروني</label><input id="email" type="email" required autocomplete="username" placeholder="البريد الإلكتروني"><label>كلمة المرور</label><input id="password" type="password" required autocomplete="current-password" placeholder="كلمة المرور"><div class="form-actions" style="margin-top:16px"><button id="loginBtn" type="submit">تسجيل الدخول</button><button type="button" class="secondary" id="resetPasswordBtn">نسيت كلمة المرور؟</button></div><p class="error" id="loginError"></p></form></div></section>
+<section class="auth hidden" id="recoveryPanel"><div class="panel"><h1>تعيين كلمة مرور جديدة</h1><p class="muted">اكتب كلمة المرور الجديدة لحساب الإدارة.</p><form id="recoveryForm"><label>كلمة المرور الجديدة</label><input id="newPassword" type="password" minlength="8" required autocomplete="new-password"><label>تأكيد كلمة المرور</label><input id="confirmPassword" type="password" minlength="8" required autocomplete="new-password"><div class="form-actions" style="margin-top:16px"><button type="submit" id="updatePasswordBtn">حفظ كلمة المرور</button></div><p class="error" id="recoveryError"></p></form></div></section>
 <section id="dashboard" class="hidden"><div class="intro"><div><h1>لوحة إدارة المتجر</h1><p class="muted">إدارة المنتجات والأسعار والصور وحالة التوافر — التغييرات تظهر على الموقع المنشور.</p></div><button id="newBtn">＋ إضافة منتج</button></div>
 <div class="stats"><div class="stat"><small>عدد المنتجات</small><b id="count">0</b></div><div class="stat"><small>منتجات متاحة</small><b id="available">0</b></div><div class="stat"><small>واتساب الطلبات</small><b style="font-size:18px">01024915343</b></div></div>
 <div class="layout"><section class="panel"><h2>منتجات المتجر</h2><div class="products" id="products"><p class="muted">جاري التحميل...</p></div></section><section class="panel" id="editor"><h2 id="formTitle">إضافة منتج</h2><form id="productForm"><input type="hidden" id="productId"><label>اسم المنتج</label><input id="name" required maxlength="140" placeholder="مثال: Huawei MatePad"><label>السعر بالجنيه المصري</label><input id="price" type="number" min="0" step="0.01" required placeholder="مثال: 26499"><label>القسم</label><select id="category"><option value="tablets">Tablets</option><option value="watches">Smart Watches</option><option value="accessories">Accessories</option></select><label>وصف المنتج</label><textarea id="description" maxlength="1000" placeholder="اكتب وصفاً مختصراً للمنتج"></textarea><label>رابط الصورة (اختياري)</label><input id="image" type="text" placeholder="https://..."><label>أو ارفع صورة من جهازك مباشرة</label><input id="imageFile" type="file" accept="image/*"><p class="hint" id="uploadHint">اختر صورة وسيتم رفعها تلقائياً إلى مساحة صور المتجر وربطها بالمنتج. الحد الأقصى 5MB.</p><label class="check"><input id="availableInput" type="checkbox" checked> المنتج متاح للبيع</label><div class="form-actions" style="margin-top:16px"><button type="submit" id="saveBtn">حفظ المنتج</button><button type="button" class="secondary" id="clearBtn">تفريغ الحقول</button></div></form><p class="hint">تُحفظ البيانات مباشرة في قاعدة بيانات المتجر. يمكنك رفع الصورة مباشرة من جهازك أو لصق رابط صورة مباشر.</p></section></div></section></main><div class="toast" id="toast"></div>
@@ -151,6 +152,61 @@
       return;
     }
     setState("جاهز لتسجيل الدخول", true);
+    $("resetPasswordBtn").addEventListener("click", async () => {
+      const email = $("email").value.trim();
+      if (!email) { showError("اكتب البريد الإلكتروني أولاً ثم اضغط نسيت كلمة المرور."); $("email").focus(); return; }
+      const button = $("resetPasswordBtn");
+      button.disabled = true;
+      button.textContent = "جاري إرسال الرابط...";
+      try {
+        const redirectTo = new URL("/admin.html", window.location.origin).toString();
+        const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo });
+        if (error) throw error;
+        showError("تم إرسال رابط استعادة كلمة المرور. افتح بريدك الإلكتروني.");
+      } catch (error) {
+        showError("تعذر إرسال رابط الاستعادة: " + (error?.message || "خطأ غير معروف"));
+      } finally {
+        button.disabled = false;
+        button.textContent = "نسيت كلمة المرور؟";
+      }
+    });
+    $("recoveryForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      const password = $("newPassword").value;
+      const confirm = $("confirmPassword").value;
+      if (password.length < 8) { $("recoveryError").textContent = "كلمة المرور يجب أن تكون 8 أحرف على الأقل."; return; }
+      if (password !== confirm) { $("recoveryError").textContent = "كلمتا المرور غير متطابقتين."; return; }
+      const button = $("updatePasswordBtn");
+      button.disabled = true;
+      button.textContent = "جاري الحفظ...";
+      $("recoveryError").textContent = "";
+      try {
+        const { data, error } = await sb.auth.updateUser({ password });
+        if (error) throw error;
+        $("recoveryPanel").classList.add("hidden");
+        $("newPassword").value = "";
+        $("confirmPassword").value = "";
+        if (data.user) await showDashboard(data.user);
+        else {
+          $("authPanel").classList.remove("hidden");
+          showError("تم تغيير كلمة المرور. سجّل الدخول بها الآن.");
+        }
+      } catch (error) {
+        $("recoveryError").textContent = "تعذر تغيير كلمة المرور: " + (error?.message || "انتهت صلاحية رابط الاستعادة، اطلب رابطاً جديداً.");
+      } finally {
+        button.disabled = false;
+        button.textContent = "حفظ كلمة المرور";
+      }
+    });
+    sb.auth.onAuthStateChange((event, session) => {
+      if (event === "PASSWORD_RECOVERY" && session) {
+        $("authPanel").classList.add("hidden");
+        $("dashboard").classList.add("hidden");
+        $("recoveryPanel").classList.remove("hidden");
+        $("recoveryError").textContent = "";
+        setState("تأكيد استعادة الحساب", true);
+      }
+    });
     $("loginForm").addEventListener("submit", async event => {
       event.preventDefault();
       showError("");
