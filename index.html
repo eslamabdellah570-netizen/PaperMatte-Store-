@@ -759,7 +759,7 @@ function accessoryCard(p) {
 
 async function shareCurrentProduct(button){
  const id=button.dataset.productId,name=button.dataset.productName;
- const url=window.location.origin+window.location.pathname.replace(/[^/]*$/, 'product.html')+'?id='+encodeURIComponent(id);
+ const url=window.location.origin+'/product?id='+encodeURIComponent(id);
  const shareData={title:name+' | PaperMatte Store',text:'شاهد المنتج على PaperMatte Store: '+name,url};
  try{
   if(navigator.share){await navigator.share(shareData);}
